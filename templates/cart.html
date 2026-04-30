@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Cart — NearNest</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='homepage.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='collection.css') }}">
+</head>
+<body>
+
+    <!-- NAV -->
+    <header class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <span class="logo-icon">🏠</span>
+                <h1>NearNest</h1>
+            </div>
+            <nav class="nav-menu">
+                <ul class="nav-list">
+                    <li><a href="/home" class="nav-link">Home</a></li>
+                    <li><a href="/home#properties" class="nav-link">Property</a></li>
+                    <li><a href="{{ url_for('services') }}" class="nav-link">Services</a></li>
+                    <li><a href="{{ url_for('about') }}" class="nav-link">About Us</a></li>
+                    <li><a href="{{ url_for('contact') }}" class="nav-link">Contact</a></li>
+                </ul>
+            </nav>
+            <div class="nav-actions">
+                <a href="/favorites" class="nav-icon-btn" title="My Favorites">❤️ <span class="nav-icon-label">Saved</span></a>
+                <a href="/cart" class="nav-icon-btn active-nav-icon" title="My Cart">🛒 <span class="nav-icon-label">Cart</span></a>
+                <span class="user-badge">👤 {{ session.get("user").split("@")[0] }}</span>
+                <a href="/logout" class="logout-btn">Logout</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- PAGE HEADER -->
+    <div class="collection-header">
+        <div class="collection-header-inner">
+            <div class="collection-icon-wrap cart-theme">🛒</div>
+            <div>
+                <h1 class="collection-title">My Cart</h1>
+                <p class="collection-subtitle">
+                    {% if houses %}{{ houses|length }} propert{{ 'y' if houses|length == 1 else 'ies' }} selected{% else %}Your cart is empty{% endif %}
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- CART GRID + SUMMARY -->
+    <section class="collection-section">
+        <div class="collection-container">
+
+            {% if houses %}
+            <div class="cart-layout">
+
+                <!-- Left: property cards -->
+                <div class="cart-left">
+                    <div class="properties-grid single-col">
+                        {% for house in houses %}
+                        <div class="property-card visible cart-card" id="card-{{ house.id }}">
+                            <div class="property-image">
+                                <img src="{{ url_for('static', filename=house.image) }}" alt="{{ house.name }}">
+                                <div class="property-badge cart-badge">🛒 In Cart</div>
+                            </div>
+                            <div class="property-info">
+                                <div class="property-header">
+                                    <h3 class="property-price">₹{{ house.price }}<span class="price-suffix">/mo</span></h3>
+                                    <span class="property-size">{{ house.area if house.area else '1000 sqft' }}</span>
+                                </div>
+                                <h4 class="property-name">{{ house.name }}</h4>
+                                <p class="property-location">📍 {{ house.location }}</p>
+                                <div class="property-meta">
+                                    <span class="meta-item">🛏️ {{ house.bedrooms if house.bedrooms else 2 }} Beds</span>
+                                    <span class="meta-divider">·</span>
+                                    <span class="meta-item">🚿 {{ house.bathrooms if house.bathrooms else 1 }} Baths</span>
+                                </div>
+                                <div class="card-actions">
+                                    <a href="{{ url_for('property_detail', property_id=house.id) }}" class="view-details-btn">View Details →</a>
+                                    <form method="POST" action="/remove_cart/{{ house.id }}" class="inline-form remove-form" data-card="card-{{ house.id }}" data-price="{{ house.price }}">
+                                        <button type="submit" class="remove-btn" title="Remove from Cart">🗑️</button>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+
+                <!-- Right: Cart Summary -->
+                <div class="cart-summary-wrap">
+                    <div class="cart-summary">
+                        <h3 class="summary-title">📋 Cart Summary</h3>
+
+                        <div class="summary-lines" id="summary-lines">
+                            {% for house in houses %}
+                            <div class="summary-line" id="sum-{{ house.id }}">
+                                <span class="sum-name">{{ house.name }}</span>
+                                <span class="sum-price">₹{{ house.price }}</span>
+                            </div>
+                            {% endfor %}
+                        </div>
+
+                        <div class="summary-divider"></div>
+
+                        <div class="summary-total-row">
+                            <span>Total / month</span>
+                            <span class="summary-total" id="summary-total">
+                                ₹{{ houses|sum(attribute=lambda h: int(h.price.replace(',','')) if h.price else 0) if houses else 0 }}
+                            </span>
+                        </div>
+
+                        <p class="summary-note">* Each property billed separately</p>
+
+                        <a href="mailto:info@nearnest.com?subject=Rental Enquiry for Multiple Properties&body=Hello, I am interested in renting the following properties from my NearNest cart." class="summary-cta">
+                            📧 Enquire for All
+                        </a>
+                        <a href="/home#properties" class="summary-browse">+ Add more properties</a>
+                    </div>
+                </div>
+
+            </div>
+
+            {% else %}
+            <!-- Empty state -->
+            <div class="empty-state">
+                <div class="empty-icon">🛒</div>
+                <h2>Your cart is empty</h2>
+                <p>Browse properties and click 🛒 to add them to your cart.</p>
+                <a href="/home#properties" class="empty-cta">Browse Properties</a>
+            </div>
+            {% endif %}
+
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-content">
+                <div class="footer-logo"><h3>🏠 NearNest</h3><p>Your trusted partner in finding the perfect rental home.</p></div>
+                <div class="footer-links"><h4>Quick Links</h4><ul><li><a href="/home">Home</a></li><li><a href="/home#properties">Properties</a></li><li><a href="{{ url_for('services') }}">Services</a></li></ul></div>
+                <div class="footer-contact"><h4>Contact Info</h4><p>📧 info@nearnest.com</p><p>📞 +91 98765 43210</p><p>📍 Vijayawada, Andhra Pradesh</p></div>
+            </div>
+            <div class="footer-bottom"><p>&copy; 2025 NearNest. All rights reserved.</p></div>
+        </div>
+    </footer>
+
+    <div id="toast" class="toast"></div>
+
+    <script>
+    // Remove with smooth animation + update summary
+    document.querySelectorAll('.remove-form').forEach(form => {
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const cardId = this.dataset.card;
+            const card   = document.getElementById(cardId);
+            const propId = cardId.replace('card-', '');
+            const url    = this.action;
+
+            fetch(url, { method: 'POST', headers: { 'X-Requested-With': 'XMLHttpRequest' } })
+                .then(r => r.json())
+                .then(data => {
+                    if (data.status === 'ok') {
+                        // Animate card out
+                        card.style.transition = 'all 0.4s ease';
+                        card.style.opacity    = '0';
+                        card.style.transform  = 'scale(0.9)';
+
+                        // Remove summary line
+                        const sumLine = document.getElementById('sum-' + propId);
+                        if (sumLine) sumLine.remove();
+
+                        // Recalc total
+                        recalcTotal();
+
+                        setTimeout(() => {
+                            card.remove();
+                            const grid = document.querySelector('.properties-grid');
+                            if (grid && !grid.children.length) location.reload();
+                        }, 400);
+                    }
+                });
+        });
+    });
+
+    function recalcTotal() {
+        let total = 0;
+        document.querySelectorAll('.sum-price').forEach(el => {
+            total += parseInt(el.textContent.replace(/[₹,]/g, '')) || 0;
+        });
+        const el = document.getElementById('summary-total');
+        if (el) el.textContent = '₹' + total.toLocaleString('en-IN');
+    }
+    </script>
+</body>
+</html>

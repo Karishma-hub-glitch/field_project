@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NearNest — Home Rent Website</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='landingpage.css') }}">
+</head>
+<body>
+    <div class="background"></div>
+
+    <section class="container">
+
+      <!-- LEFT CONTENT -->
+      <div class="left">
+        <span class="tag">🏠 Home Rental Platform</span>
+        <h1>NearNest</h1>
+        <h2>Find Your Perfect Home</h2>
+
+        <ul class="features">
+          <li>Easy rental search across cities</li>
+          <li>Locality-based filtered results</li>
+          <li>Verified property listings</li>
+        </ul>
+
+        <button class="login-btn" onclick="window.location.href='/login'">Get Started →</button>
+      </div>
+
+      <!-- RIGHT IMAGES -->
+      <div class="right">
+        <img src="{{ url_for('static', filename='screen-1.png') }}" class="phone phone1" alt="App screen 1">
+        <img src="{{ url_for('static', filename='screen-2.png') }}" class="phone phone2" alt="App screen 2">
+        <img src="{{ url_for('static', filename='screen-3.png') }}" class="phone phone3" alt="App screen 3">
+      </div>
+
+    </section>
+</body>
+</html>

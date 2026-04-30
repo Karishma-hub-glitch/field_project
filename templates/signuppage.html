@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NearNest | Sign Up</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='loginpage.css') }}">
+</head>
+<body>
+    <div class="login-container">
+        <div class="login-card">
+            <div class="icon">🏠</div>
+            <h1>NearNest</h1>
+            <p class="subtitle">Create your free account today</p>
+
+            <div class="toggle">
+                <button onclick="window.location.href='/login'">Login</button>
+                <button class="active" onclick="window.location.href='/signup'">Sign Up</button>
+            </div>
+
+            <form method="POST" action="/signup">
+                <label>Email Address</label>
+                <input type="email" name="email" placeholder="you@example.com" required>
+                <label>Password</label>
+                <input type="password" name="password" placeholder="Choose a password" required>
+                <button type="submit" class="login-btn">Create Account →</button>
+            </form>
+
+            <p class="footer-text">
+                Already have an account? <a href="/login">Login here</a>
+            </p>
+        </div>
+    </div>
+</body>
+</html>

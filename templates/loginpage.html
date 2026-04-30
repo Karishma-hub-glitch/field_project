@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NearNest | Login</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='loginpage.css') }}">
+</head>
+<body>
+    <div class="login-container">
+        <div class="login-card">
+            <div class="icon">🏠</div>
+            <h1>NearNest</h1>
+            <p class="subtitle">Welcome back — sign in to continue</p>
+
+            <div class="toggle">
+                <button class="active" onclick="window.location.href='/login'">Login</button>
+                <button onclick="window.location.href='/signup'">Sign Up</button>
+            </div>
+
+            <div class="role-selection">
+                <label class="role-label">Role</label>
+                <div class="role-options">
+                    <label class="radio-option">
+                        <input type="radio" name="role" value="tenant" checked>
+                        <span class="radio-text">Tenant</span>
+                    </label>
+                </div>
+            </div>
+
+            <form action="/login" method="POST">
+                <label>Email Address</label>
+                <input type="email" name="email" placeholder="you@example.com" required>
+                <label>Password</label>
+                <input type="password" name="password" placeholder="••••••••" required>
+                <button type="submit" class="login-btn">Login →</button>
+            </form>
+
+            <p class="footer-text">
+                Don't have an account? <a href="/signup">Sign up free</a>
+            </p>
+            <p class="demo">
+                🔒 Demo: use any email + password to sign up & login
+            </p>
+        </div>
+    </div>
+</body>
+</html>

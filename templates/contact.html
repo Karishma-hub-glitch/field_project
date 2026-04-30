@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Contact - NearNest</title>
+    >
+    <style>
+        body {
+            font-family: "Poppins", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            background-color: #f5f7fb;
+            color: #111827;
+        }
+
+        .contact-hero {
+            max-width: 1100px;
+            margin: 80px auto 20px;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: minmax(0, 3fr) minmax(0, 2.4fr);
+            gap: 28px;
+            align-items: flex-start;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 6px 14px;
+            border-radius: 999px;
+            background: #eef2ff;
+            color: #4f46e5;
+            font-size: 11px;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+
+        .contact-title {
+            margin-top: 12px;
+            font-size: 28px;
+        }
+
+        .contact-subtitle {
+            margin-top: 8px;
+            font-size: 14px;
+            color: #4b5563;
+        }
+
+        .contact-meta {
+            margin-top: 10px;
+            font-size: 12px;
+            color: #6b7280;
+        }
+
+        .contact-meta strong {
+            color: #111827;
+        }
+
+        .contact-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 10px;
+            margin-top: 16px;
+        }
+
+        .info-card {
+            background: #ffffff;
+            border-radius: 16px;
+            padding: 12px 14px;
+            border: 1px solid #e5e7eb;
+            font-size: 13px;
+        }
+
+        .info-label {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: #6b7280;
+        }
+
+        .info-value {
+            margin-top: 3px;
+            color: #111827;
+        }
+
+        .info-note {
+            margin-top: 4px;
+            font-size: 11px;
+            color: #6b7280;
+        }
+
+        .form-card {
+            background: #ffffff;
+            border-radius: 18px;
+            padding: 18px 18px 16px;
+            border: 1px solid #e5e7eb;
+            box-shadow: 0 16px 32px rgba(15, 23, 42, 0.08);
+        }
+
+        .form-card h2 {
+            font-size: 18px;
+            margin-bottom: 6px;
+        }
+
+        .form-card p {
+            font-size: 13px;
+            color: #4b5563;
+            margin-bottom: 10px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 10px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            margin-bottom: 10px;
+        }
+
+        .form-label {
+            font-size: 12px;
+            margin-bottom: 4px;
+            color: #4b5563;
+        }
+
+        .form-input,
+        .form-textarea,
+        .form-select {
+            border-radius: 10px;
+            border: 1px solid #e5e7eb;
+            padding: 7px 10px;
+            font-size: 13px;
+            outline: none;
+            background: #f9fafb;
+        }
+
+        .form-textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        .form-input:focus,
+        .form-textarea:focus,
+        .form-select:focus {
+            border-color: #4f46e5;
+            background: #ffffff;
+        }
+
+        .form-footer {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            margin-top: 8px;
+            font-size: 11px;
+            color: #6b7280;
+        }
+
+        .submit-btn {
+            padding: 8px 18px;
+            border-radius: 999px;
+            background: #111827;
+            color: #f9fafb;
+            border: none;
+            font-size: 13px;
+            cursor: pointer;
+        }
+
+        .submit-btn:hover {
+            background: #0f172a;
+        }
+
+        /* Team / people section */
+        .team-section {
+            max-width: 1100px;
+            margin: 10px auto 60px;
+            padding: 0 20px;
+        }
+
+        .team-header {
+            margin-bottom: 10px;
+        }
+
+        .team-header h2 {
+            font-size: 20px;
+            margin-bottom: 4px;
+        }
+
+        .team-header p {
+            font-size: 13px;
+            color: #6b7280;
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 14px;
+        }
+
+        .team-card {
+            background: #ffffff;
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid #e5e7eb;
+        }
+
+        .team-photo {
+            height: 160px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+
+        .team-badge {
+            position: absolute;
+            top: 8px;
+            left: 8px;
+            padding: 4px 8px;
+            border-radius: 999px;
+            font-size: 10px;
+            background: rgba(15, 23, 42, 0.8);
+            color: #f9fafb;
+        }
+
+        .team-body {
+            padding: 10px 12px 10px;
+            font-size: 12px;
+        }
+
+        .team-name {
+            font-weight: 600;
+            font-size: 13px;
+        }
+
+        .team-role {
+            color: #6b7280;
+            margin-bottom: 4px;
+        }
+
+        .team-detail {
+            color: #4b5563;
+            margin-bottom: 3px;
+        }
+
+        .team-contact {
+            font-size: 11px;
+            color: #4f46e5;
+        }
+
+        @media (max-width: 900px) {
+            .contact-hero {
+                margin-top: 70px;
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<section class="contact-hero">
+    <!-- Left: text + info -->
+    <div>
+        <span class="badge">Contact NearNest</span>
+        <h1 class="contact-title">Tell us what you need, we’ll find homes that match.</h1>
+        <p class="contact-subtitle">
+            Whether you want help finding a rental, listing your property, or have a question about our services,
+            share a few details and our team will get back with personalised options.
+        </p>
+        <p class="contact-meta">
+            <strong>Response time:</strong> we usually reply within 4 working hours between 10:00 AM and 7:00 PM IST.
+        </p>
+
+        <div class="contact-cards">
+            <div class="info-card">
+                <div class="info-label">General queries</div>
+                <div class="info-value">hello@nearnest.com</div>
+                <div class="info-note">For basic questions about listings, services or your account.</div>
+            </div>
+            <div class="info-card">
+                <div class="info-label">Call / WhatsApp</div>
+                <div class="info-value">+91‑98765‑43210</div>
+                <div class="info-note">Best time: 11:00 AM – 6:00 PM (Mon–Sat).</div>
+            </div>
+            <div class="info-card">
+                <div class="info-label">Location</div>
+                <div class="info-value">Vijayawada & Rajahmundry, India</div>
+                <div class="info-note">Focused on Andhra Pradesh & nearby cities.</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Right: contact form -->
+    <div class="form-card">
+        <h2>Share your requirement</h2>
+        <p>
+            Fill this quick form and we’ll send you a shortlist of matching properties or help you set up your
+            owner listing.
+        </p>
+
+        <form>
+            <div class="form-row">
+                <div class="form-group">
+                    abel class="form-label">Full name</label>
+                    <input class="form-input" type="text" placeholder="Your name">
+                </div>
+                <div class="form-group">
+                    abel class="form-label">Email</label>
+                    <input class="form-input" type="email" placeholder="you@example.com">
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    abel class="form-label">Phone / WhatsApp</label>
+                    <input class="form-input" type="text" placeholder="+91‑XXXXXXXXXX">
+                </div>
+                <div class="form-group">
+                    abel class="form-label">City</label>
+                    <input class="form-input" type="text" placeholder="Your city (e.g. Rajahmundry)">
+                </div>
+            </div>
+
+            <div class="form-group">
+                abel class="form-label">I am</label>
+                <select class="form-select">
+                    <option>Looking for a home</option>
+                    <option>Listing my property</option>
+                    <option>Just exploring / have a question</option>
+                </select>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    abel class="form-label">Budget (monthly)</label>
+                    <input class="form-input" type="text" placeholder="e.g. ₹8,000 – ₹18,000">
+                </div>
+                <div class="form-group">
+                    abel class="form-label">Preferred move‑in date</label>
+                    <input class="form-input" type="text" placeholder="e.g. Next month">
+                </div>
+            </div>
+
+            <div class="form-group">
+                abel class="form-label">Tell us a bit more</label>
+                <textarea class="form-textarea" placeholder="Example: 2BHK near Benz Circle, family of 3, parking needed..."></textarea>
+            </div>
+
+            <div class="form-footer">
+                <span>By submitting, you agree to be contacted by the NearNest support team regarding your enquiry.</span>
+                <button type="button" class="submit-btn">Send message</button>
+            </div>
+        </form>
+    </div>
+</section>
+
+<!-- Team / people section with images -->
+<section class="team-section">
+    <div class="team-header">
+        <h2>Talk to a real team, not just a chatbot</h2>
+        <p>
+            Our support and city experts help you understand neighbourhoods, compare options and complete your
+            rental journey smoothly.
+        </p>
+    </div>
+
+    <div class="team-grid">
+        <!-- Person 1 -->
+        <article class="team-card">
+            <div class="team-photo"
+                 style="background-image:url('https://media.istockphoto.com/id/1314920131/photo/portrait-of-a-group-of-businesspeople-standing-together-in-an-office.jpg?s=612x612&w=0&k=20&c=vM__1R_aEI5WJle1byWxByFsENy0EB4GLlNLyYR7BXA=');">
+                <span class="team-badge">Tenant success</span>
+            </div>
+            <div class="team-body">
+                <div class="team-name">Ananya</div>
+                <div class="team-role">Rental advisor</div>
+                <div class="team-detail">Helps you shortlist homes and schedule property visits.</div>
+                <div class="team-contact">Email: support@nearnest.com</div>
+            </div>
+        </article>
+
+        <!-- Person 2 -->
+        <article class="team-card">
+            <div class="team-photo"
+                 style="background-image:url('https://images.unsplash.com/photo-1544723795-3fb6469f5b39?ixlib=rb-4.0.3&auto=format&fit=crop&w=900&q=80');">
+                <span class="team-badge">Owner support</span>
+            </div>
+            <div class="team-body">
+                <div class="team-name">Rahul</div>
+                <div class="team-role">Owner onboarding</div>
+                <div class="team-detail">Guides owners on listing details, photos and tenant screening.</div>
+                <div class="team-contact">For listings: owners@nearnest.com</div>
+            </div>
+        </article>
+
+        <!-- Person 3 -->
+        <article class="team-card">
+            <div class="team-photo"
+                 style="background-image:url('https://images.unsplash.com/photo-1525134479668-1bee5c7c6845?ixlib=rb-4.0.3&auto=format&fit=crop&w=900&q=80');">
+                <span class="team-badge">Customer support</span>
+            </div>
+            <div class="team-body">
+                <div class="team-name">Meera</div>
+                <div class="team-role">Support specialist</div>
+                <div class="team-detail">Answers questions about agreements, deposits and move‑in process.</div>
+                <div class="team-contact">For support: hello@nearnest.com</div>
+            </div>
+        </article>
+
+        <!-- Person 4 -->
+        <article class="team-card">
+            <div class="team-photo"
+                 style="background-image:url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTDpGjsk2wUQ3sViYffKU3UxmudfZCcFsMcvw&s');">
+                <span class="team-badge">City expert</span>
+            </div>
+            <div class="team-body">
+                <div class="team-name">Vikram</div>
+                <div class="team-role">Local guide</div>
+                <div class="team-detail">Shares neighbourhood advice, commute tips and area comparisons.</div>
+                <div class="team-contact">Ask via form & we route it to him.</div>
+            </div>
+        </article>
+
+        <!-- Person 5 -->
+        <article class="team-card">
+            <div class="team-photo"
+                 style="background-image:url('https://images.unsplash.com/photo-1521737604893-d14cc237f11d?ixlib=rb-4.0.3&auto=format&fit=crop&w=900&q=80');">
+                <span class="team-badge">Operations</span>
+            </div>
+            <div class="team-body">
+                <div class="team-name">NearNest Ops Desk</div>
+                <div class="team-role">Behind the scenes</div>
+                <div class="team-detail">Coordinates visits, reminders and follow‑ups between owners and tenants.</div>
+                <div class="team-contact">Backend powered by our operations team.</div>
+            </div>
+        </article>
+    </div>
+</section>
+
+</body>
+</html>

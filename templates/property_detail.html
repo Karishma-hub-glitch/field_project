@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ house.name }} - NearNest</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='homepage.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='property_detail.css') }}">
+</head>
+<body>
+
+    <!-- NAV -->
+    <header class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <span class="logo-icon">🏠</span>
+                <h1>NearNest</h1>
+            </div>
+            <nav class="nav-menu">
+                <ul class="nav-list">
+                    <li><a href="/home" class="nav-link">Home</a></li>
+                    <li><a href="/home#properties" class="nav-link active">Property</a></li>
+                    <li><a href="{{ url_for('services') }}" class="nav-link">Services</a></li>
+                    <li><a href="{{ url_for('about') }}" class="nav-link">About Us</a></li>
+                    <li><a href="{{ url_for('contact') }}" class="nav-link">Contact</a></li>
+                </ul>
+            </nav>
+            <div class="nav-actions">
+                {% if session.get("user") %}
+                <a href="/favorites" class="nav-icon-btn" title="My Favorites">❤️ <span class="nav-icon-label">Saved</span></a>
+                <a href="/cart" class="nav-icon-btn" title="My Cart">🛒 <span class="nav-icon-label">Cart</span></a>
+                <span class="user-badge">👤 {{ session.get("user").split("@")[0] }}</span>
+                <a href="/logout" class="logout-btn">Logout</a>
+                {% else %}
+                <a href="/login" class="login-btn">Login</a>
+                {% endif %}
+            </div>
+        </div>
+    </header>
+
+    <!-- BREADCRUMB -->
+    <div class="breadcrumb-bar">
+        <div class="breadcrumb-container">
+            <a href="/home">Home</a>
+            <span class="bc-sep">›</span>
+            <a href="/home#properties">Properties</a>
+            <span class="bc-sep">›</span>
+            <span>{{ house.name }}</span>
+        </div>
+    </div>
+
+    <!-- PROPERTY DETAIL -->
+    <section class="detail-section">
+        <div class="detail-container">
+
+            <!-- Left: Image & Info -->
+            <div class="detail-left">
+                <div class="detail-image-wrap">
+                    <img src="{{ url_for('static', filename=house.image) }}" alt="{{ house.name }}" class="detail-main-img">
+                    <div class="image-overlay">
+                        <span class="for-rent-badge">For Rent</span>
+                    </div>
+                </div>
+
+                <div class="description-card">
+                    <h3>About This Property</h3>
+                    <p>{{ house.description if house.description else 'A wonderful property available for rent in a prime location.' }}</p>
+                </div>
+
+                <div class="amenities-card">
+                    <h3>What's Included</h3>
+                    <div class="amenities-grid">
+                        <div class="amenity-item">🔒 24/7 Security</div>
+                        <div class="amenity-item">💧 Water Supply</div>
+                        <div class="amenity-item">⚡ Power Backup</div>
+                        <div class="amenity-item">🅿️ Parking</div>
+                        <div class="amenity-item">🌐 WiFi Ready</div>
+                        <div class="amenity-item">🧹 Maintenance</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right: Details & Actions -->
+            <div class="detail-right">
+                <div class="detail-info-card">
+                    <div class="detail-badge-row">
+                        <span class="detail-tag">Residential</span>
+                        <span class="detail-tag accent">Available Now</span>
+                    </div>
+
+                    <h1 class="detail-title">{{ house.name }}</h1>
+
+                    <div class="detail-location">
+                        <span class="loc-icon">📍</span>
+                        <span>{{ house.location }}, Andhra Pradesh</span>
+                    </div>
+
+                    <div class="detail-price-row">
+                        <div>
+                            <p class="price-label">Monthly Rent</p>
+                            <p class="detail-price">₹{{ house.price }}</p>
+                        </div>
+                        <div class="price-note"><span>+ Maintenance Extra</span></div>
+                    </div>
+
+                    <!-- Key Stats -->
+                    <div class="key-stats">
+                        <div class="key-stat">
+                            <span class="stat-icon-lg">🛏️</span>
+                            <p class="key-stat-value">{{ house.bedrooms if house.bedrooms else 2 }}</p>
+                            <p class="key-stat-label">Bedrooms</p>
+                        </div>
+                        <div class="key-stat">
+                            <span class="stat-icon-lg">🚿</span>
+                            <p class="key-stat-value">{{ house.bathrooms if house.bathrooms else 1 }}</p>
+                            <p class="key-stat-label">Bathrooms</p>
+                        </div>
+                        <div class="key-stat">
+                            <span class="stat-icon-lg">📐</span>
+                            <p class="key-stat-value">{{ house.area if house.area else '1000 sqft' }}</p>
+                            <p class="key-stat-label">Area</p>
+                        </div>
+                    </div>
+
+                    <!-- ❤️ + 🛒 detail page actions -->
+                    {% set is_fav  = house.id in user_favs %}
+                    {% set is_cart = house.id in user_cart %}
+                    <div class="detail-wishlist-row">
+                        <button class="detail-fav-btn {% if is_fav %}active{% endif %}"
+                                id="det-fav-btn"
+                                data-id="{{ house.id }}"
+                                data-active="{{ 'true' if is_fav else 'false' }}">
+                            <span class="btn-icon">{{ '❤️' if is_fav else '🤍' }}</span>
+                            <span class="btn-label">{{ 'Saved' if is_fav else 'Save' }}</span>
+                        </button>
+                        <button class="detail-cart-btn {% if is_cart %}active{% endif %}"
+                                id="det-cart-btn"
+                                data-id="{{ house.id }}"
+                                data-active="{{ 'true' if is_cart else 'false' }}">
+                            <span class="btn-icon">🛒</span>
+                            <span class="btn-label">{{ 'In Cart' if is_cart else 'Add to Cart' }}</span>
+                        </button>
+                    </div>
+
+                    <!-- Contact Actions -->
+                    <div class="contact-actions">
+                        <a href="tel:+919876543210" class="btn-primary">📞 Call Owner</a>
+                        <a href="mailto:info@nearnest.com?subject=Inquiry for {{ house.name }}" class="btn-secondary">✉️ Send Enquiry</a>
+                    </div>
+
+                    <div class="contact-note"><span>🕐</span> Usually responds within 2 hours</div>
+                </div>
+
+                <!-- Agent Card -->
+                <div class="agent-card">
+                    <div class="agent-avatar">👨‍💼</div>
+                    <div class="agent-info">
+                        <p class="agent-name">NearNest Agent</p>
+                        <p class="agent-role">Verified Property Manager</p>
+                        <div class="agent-rating">⭐⭐⭐⭐⭐ <span>4.9/5</span></div>
+                    </div>
+                </div>
+
+                <a href="/home#properties" class="back-btn">← Back to Listings</a>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-content">
+                <div class="footer-logo"><h3>🏠 NearNest</h3><p>Your trusted partner in finding the perfect rental home.</p></div>
+                <div class="footer-links"><h4>Quick Links</h4><ul><li><a href="/home">Home</a></li><li><a href="/home#properties">Properties</a></li><li><a href="{{ url_for('services') }}">Services</a></li><li><a href="{{ url_for('contact') }}">Contact</a></li></ul></div>
+                <div class="footer-contact"><h4>Contact Info</h4><p>📧 info@nearnest.com</p><p>📞 +91 98765 43210</p><p>📍 Vijayawada, Andhra Pradesh</p></div>
+            </div>
+            <div class="footer-bottom"><p>&copy; 2025 NearNest. All rights reserved.</p></div>
+        </div>
+    </footer>
+
+    <div id="toast" class="toast"></div>
+
+    <script>
+    function showToast(msg, type='success') {
+        const t = document.getElementById('toast');
+        t.textContent = msg;
+        t.className = 'toast show ' + type;
+        setTimeout(() => t.className = 'toast', 2800);
+    }
+
+    function ajaxPost(url) {
+        return fetch(url, { method: 'POST', headers: { 'X-Requested-With': 'XMLHttpRequest' } }).then(r => r.json());
+    }
+
+    // Favorite button
+    document.getElementById('det-fav-btn').addEventListener('click', function() {
+        const active = this.dataset.active === 'true';
+        const id     = this.dataset.id;
+        const url    = active ? `/remove_favorite/${id}` : `/add_favorite/${id}`;
+        ajaxPost(url).then(data => {
+            if (data.status === 'ok') {
+                const nowActive = !active;
+                this.dataset.active = nowActive ? 'true' : 'false';
+                this.classList.toggle('active', nowActive);
+                this.querySelector('.btn-icon').textContent  = nowActive ? '❤️' : '🤍';
+                this.querySelector('.btn-label').textContent = nowActive ? 'Saved' : 'Save';
+                showToast(nowActive ? '❤️ Added to favorites!' : 'Removed from favorites');
+                this.classList.add('pop');
+                setTimeout(() => this.classList.remove('pop'), 400);
+            }
+        });
+    });
+
+    // Cart button
+    document.getElementById('det-cart-btn').addEventListener('click', function() {
+        const active = this.dataset.active === 'true';
+        const id     = this.dataset.id;
+        const url    = active ? `/remove_cart/${id}` : `/add_to_cart/${id}`;
+        ajaxPost(url).then(data => {
+            if (data.status === 'ok') {
+                const nowActive = !active;
+                this.dataset.active = nowActive ? 'true' : 'false';
+                this.classList.toggle('active', nowActive);
+                this.querySelector('.btn-label').textContent = nowActive ? 'In Cart' : 'Add to Cart';
+                showToast(nowActive ? '🛒 Added to cart!' : 'Removed from cart');
+                this.classList.add('pop');
+                setTimeout(() => this.classList.remove('pop'), 400);
+            }
+        });
+    });
+    </script>
+</body>
+</html>

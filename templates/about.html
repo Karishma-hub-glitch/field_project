@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>About - NearNest</title>
+    >
+    <style>
+        body {
+            font-family: "Poppins", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            background-color: #f5f7fb;
+            color: #111827;
+        }
+
+        .about-hero {
+            position: relative;
+            min-height: 55vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: #ffffff;
+            padding: 80px 20px 70px;
+            background: linear-gradient(
+                          to bottom,
+                          rgba(15, 23, 42, 0.82),
+                          rgba(15, 23, 42, 0.95)
+                       ),
+                       url("https://images.unsplash.com/photo-1512453979798-5ea266f8880c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80")
+                       center/cover no-repeat;
+        }
+
+        .about-hero-inner {
+            max-width: 900px;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 6px 14px;
+            border-radius: 999px;
+            background: rgba(148, 163, 184, 0.35);
+            font-size: 11px;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+
+        .about-hero h1 {
+            margin-top: 16px;
+            font-size: 36px;
+            line-height: 1.2;
+        }
+
+        .about-hero p {
+            margin-top: 12px;
+            font-size: 15px;
+            color: #e5e7eb;
+        }
+
+        .hero-stats {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 18px;
+            justify-content: center;
+            margin-top: 26px;
+        }
+
+        .hero-stat {
+            min-width: 150px;
+            padding: 14px 16px;
+            border-radius: 16px;
+            border: 1px solid rgba(148, 163, 184, 0.45);
+            background: rgba(15, 23, 42, 0.84);
+        }
+
+        .hero-stat span {
+            display: block;
+        }
+
+        .hero-stat .label {
+            font-size: 11px;
+            color: #9ca3af;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+        }
+
+        .hero-stat .value {
+            margin-top: 4px;
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .about-body {
+            max-width: 1100px;
+            margin: 40px auto 60px;
+            padding: 0 20px 40px;
+        }
+
+        .section {
+            margin-bottom: 32px;
+        }
+
+        .section-header {
+            margin-bottom: 10px;
+        }
+
+        .section-header h2 {
+            font-size: 22px;
+            margin-bottom: 4px;
+        }
+
+        .section-header p {
+            font-size: 14px;
+            color: #6b7280;
+        }
+
+        .two-col {
+            display: grid;
+            grid-template-columns: minmax(0, 3fr) minmax(0, 2.4fr);
+            gap: 26px;
+            align-items: center;
+        }
+
+        .about-card {
+            background: #ffffff;
+            border-radius: 18px;
+            padding: 16px 18px 14px;
+            border: 1px solid #e5e7eb;
+            box-shadow: 0 14px 30px rgba(15, 23, 42, 0.06);
+        }
+
+        .about-card h3 {
+            font-size: 18px;
+            margin-bottom: 6px;
+        }
+
+        .about-card p {
+            font-size: 14px;
+            color: #4b5563;
+            margin-bottom: 6px;
+        }
+
+        .values-list {
+            list-style: none;
+            padding: 0;
+            margin: 8px 0 0;
+            font-size: 13px;
+            color: #4b5563;
+        }
+
+        .values-list li {
+            margin-bottom: 4px;
+        }
+
+        .pill-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 8px;
+        }
+
+        .pill {
+            padding: 4px 10px;
+            border-radius: 999px;
+            background: #eef2ff;
+            color: #4f46e5;
+            font-size: 11px;
+        }
+
+        .about-image-card {
+            border-radius: 18px;
+            overflow: hidden;
+            position: relative;
+            min-height: 230px;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .about-image-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(15, 23, 42, 0.75), transparent 55%);
+        }
+
+        .about-image-caption {
+            position: absolute;
+            left: 16px;
+            bottom: 14px;
+            color: #f9fafb;
+            font-size: 13px;
+        }
+
+        .about-image-caption span {
+            display: block;
+        }
+
+        .about-image-caption .label {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: #cbd5f5;
+        }
+
+        .three-cols {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 16px;
+        }
+
+        .mini-card {
+            background: #ffffff;
+            border-radius: 16px;
+            padding: 14px 14px 10px;
+            border: 1px solid #e5e7eb;
+        }
+
+        .mini-card h3 {
+            font-size: 15px;
+            margin-bottom: 4px;
+        }
+
+        .mini-card p {
+            font-size: 13px;
+            color: #4b5563;
+        }
+
+        .mini-meta {
+            margin-top: 6px;
+            font-size: 12px;
+            color: #6b7280;
+        }
+
+        .cta-strip {
+            margin-top: 18px;
+            padding: 14px 16px;
+            border-radius: 18px;
+            background: #111827;
+            color: #e5e7eb;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .cta-strip h3 {
+            font-size: 16px;
+            margin-bottom: 2px;
+        }
+
+        .cta-strip p {
+            font-size: 12px;
+            color: #d1d5db;
+        }
+
+        .cta-btn {
+            padding: 8px 16px;
+            border-radius: 999px;
+            background: #f9fafb;
+            color: #111827;
+            font-size: 13px;
+            border: none;
+            cursor: pointer;
+        }
+
+        .cta-btn:hover {
+            background: #e5e7eb;
+        }
+
+        @media (max-width: 900px) {
+            .two-col {
+                grid-template-columns: 1fr;
+            }
+
+            .about-hero {
+                padding-top: 90px;
+            }
+
+            .about-hero h1 {
+                font-size: 28px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<section class="about-hero">
+    <div class="about-hero-inner">
+        <span class="badge">About NearNest</span>
+        <h1>Helping people find the right rental home without broker drama.</h1>
+        <p>
+            NearNest is a rental‑first platform built for Indian cities, focused on verified owners, transparent
+            pricing and a smooth move‑in experience for students, professionals and families.
+        </p>
+
+        <div class="hero-stats">
+            <div class="hero-stat">
+                <span class="label">Cities we focus on</span>
+                <span class="value">Tier‑1 & Tier‑2 hubs</span>
+            </div>
+            <div class="hero-stat">
+                <span class="label">Team experience</span>
+                <span class="value">5+ years in rentals</span>
+            </div>
+            <div class="hero-stat">
+                <span class="label">Approach</span>
+                <span class="value">Technology + human support</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="about-body">
+    <!-- Story & mission -->
+    <div class="section">
+        <div class="section-header">
+            <h2>Our story & mission</h2>
+            <p>
+                A lot of rental journeys are stressful: hidden charges, fake photos, last‑minute cancellations.
+                NearNest exists to simplify this.
+            </p>
+        </div>
+
+        <div class="two-col">
+            <div class="about-card">
+                <h3>Built from our own rental struggles</h3>
+                <p>
+                    We started NearNest after repeatedly facing the same issues while searching for rental homes:
+                    confusing listings, brokers charging high commissions and properties that looked nothing like the photos.
+                </p>
+                <p>
+                    Our mission is to fix this by bringing verified owners, clear information and simple digital
+                    processes into one easy‑to‑use platform.
+                </p>
+                <ul class="values-listst">
+                    >• No hidden terms or surprise charges</l/li>
+                    >• Listings checked for basic safety and livability</l/li>
+                    >• Support before and after you move in</li>
+                </ul>
+                <div class="pill-row">
+                    <span class="pill">Transparent rentals</span>
+                    <span class="pill">Owner & tenant friendly</span>
+                </div>
+            </div>
+
+            <div class="about-image-card"
+                 style="background-image:url('https://images.unsplash.com/photo-1553877522-43269d4ea984?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80');">
+                <div class="about-image-overlay"></div>
+                <div class="about-image-caption">
+                    <span class="label">Our team</span>
+                    <span>Product, design and operations teams working together to make renting feel simple.</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- What makes NearNest different -->
+    <div class="section">
+        <div class="section-header">
+            <h2>What makes NearNest different?</h2>
+            <p>
+                We focus on the details that matter in real life – not just flashy photos.
+            </p>
+        </div>
+
+        <div class="three-cols">
+            <div class="mini-card">
+                <h3>Verified owners & tenants</h3>
+                <p>
+                    Basic KYC and property checks help reduce fake listings and give more confidence to both sides.
+                </p>
+                <div class="mini-meta">We encourage direct owner‑to‑tenant conversations with our team on standby.</div>
+            </div>
+
+            <div class="mini-card">
+                <h3>Clear digital paperwork</h3>
+                <p>
+                    Digital rental agreements with clear clauses, deposit terms and notice periods – readable even
+                    for first‑time renters.
+                </p>
+                <div class="mini-meta">No confusing legal language; we keep documents simple and structured.</div>
+            </div>
+
+            <div class="mini-card">
+                <h3>Support beyond key handover</h3>
+                <p>
+                    We help coordinate basic move‑in support and stay available for owner / tenant queries during
+                    the early months.
+                </p>
+                <div class="mini-meta">Good experience for tenants = fewer vacancies for owners.</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- How we work for tenants & owners -->
+    <div class="section">
+        <div class="section-header">
+            <h2>Designed for both tenants and owners</h2>
+            <p>
+                NearNest balances the needs of people who are searching for homes and those who are listing them.
+            </p>
+        </div>
+
+        <div class="two-col">
+            <div class="about-card">
+                <h3>For tenants</h3>
+                <p>
+                    Search by budget, locality and lifestyle needs, then shortlist homes with real photos and clear
+                    monthly costs.
+                </p>
+                <ul class="values-listst">
+                    >• Shortlisted options shared within hours of your request</l/li>
+                    >• Visit scheduling and digital documentation help</l/li>
+                    >• Guidance on local areas, commute and essentials</li>
+                </ul>
+            </div>
+
+            <div class="about-card">
+                <h3>For owners</h3>
+                <p>
+                    We help owners present their property better, attract the right tenants and keep the process organised.
+                </p>
+                <ul class="values-listst">
+                    >• Assistance in capturing clear photos and details</l/li>
+                    >• Basic tenant background checks where available</l/li>
+                    >• Rent reminders and structured communication</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- City / footprint image -->
+    <div class="section">
+        <div class="two-col">
+            <div class="about-image-card"
+                 style="background-image:url('https://images.unsplash.com/photo-1512453979798-5ea266f8880c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80');">
+                <div class="about-image-overlay"></div>
+                <div class="about-image-caption">
+                    <span class="label">Where we operate</span>
+                    <span>Starting with Andhra Pradesh & Telangana, expanding to more growing cities step by step.</span>
+                </div>
+            </div>
+
+            <div class="about-card">
+                <h3>Focused on growing city clusters</h3>
+                <p>
+                    Instead of listing every possible city, NearNest focuses on a smaller set of locations and
+                    builds depth – better data, better partnerships and better local understanding.
+                </p>
+                <p>
+                    This lets us recommend neighbourhoods that match your lifestyle, not just your budget.
+                </p>
+                <div class="pill-row">
+                    <span class="pill">Local knowledge</span>
+                    <span class="pill">Better recommendations</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CTA -->
+    <div class="section">
+        <div class="cta-strip">
+            <div>
+                <h3>Want to list your property or start a search?</h3>
+                <p>
+                    Share a few basic details on the Contact page and our team will get back with curated options
+                    or listing support.
+                </p>
+            </div>
+            <button class="cta-btn" onclick="window.location.href='/contact'">
+                Talk to the NearNest team →
+            </button>
+        </div>
+    </div>
+</section>
+
+</body>
+</html>

@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Properties - NearNest</title>
+    >
+    <style>
+        body {
+            font-family: "Poppins", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            background-color: #f5f7fb;
+            color: #111827;
+        }
+
+        .page-wrapper {
+            max-width: 1200px;
+            margin: 0 auto 60px;
+            padding: 80px 20px 40px;
+        }
+
+        .page-header {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 16px;
+            margin-bottom: 18px;
+        }
+
+        .page-header h1 {
+            font-size: 30px;
+            margin-bottom: 4px;
+        }
+
+        .page-header p {
+            font-size: 14px;
+            color: #6b7280;
+            max-width: 420px;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 5px 12px;
+            border-radius: 999px;
+            background: #eef2ff;
+            color: #4f46e5;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+        }
+
+        .filter-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            align-items: center;
+            margin-bottom: 18px;
+        }
+
+        .chip {
+            padding: 6px 12px;
+            border-radius: 999px;
+            background: #ffffff;
+            border: 1px solid #e5e7eb;
+            font-size: 12px;
+            color: #4b5563;
+            cursor: pointer;
+        }
+
+        .chip.primary {
+            background: #111827;
+            border-color: #111827;
+            color: #f9fafb;
+        }
+
+        .chip span.dot {
+            display: inline-block;
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: #22c55e;
+            margin-right: 5px;
+        }
+
+        .filter-inputs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-left: auto;
+        }
+
+        .filter-inputs select {
+            padding: 6px 10px;
+            border-radius: 999px;
+            border: 1px solid #e5e7eb;
+            font-size: 12px;
+            background: #ffffff;
+            color: #4b5563;
+            outline: none;
+        }
+
+        .results-info {
+            font-size: 12px;
+            color: #6b7280;
+            margin-bottom: 12px;
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+            gap: 18px;
+        }
+
+        .property-card {
+            background: #ffffff;
+            border-radius: 18px;
+            overflow: hidden;
+            border: 1px solid #e5e7eb;
+            box-shadow: 0 14px 30px rgba(15, 23, 42, 0.08);
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+        }
+
+        .property-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 20px 40px rgba(15, 23, 42, 0.12);
+            border-color: #4f46e5;
+        }
+
+        .property-image {
+            position: relative;
+            height: 190px;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .property-badge {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            padding: 5px 9px;
+            border-radius: 999px;
+            font-size: 11px;
+            background: rgba(15, 23, 42, 0.83);
+            color: #f9fafb;
+        }
+
+        .property-tag {
+            position: absolute;
+            bottom: 10px;
+            left: 10px;
+            padding: 4px 8px;
+            border-radius: 999px;
+            font-size: 11px;
+            background: rgba(249, 250, 251, 0.9);
+            color: #111827;
+        }
+
+        .property-body {
+            padding: 14px 16px 10px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .property-header {
+            display: flex;
+            justify-content: space-between;
+            gap: 8px;
+            margin-bottom: 4px;
+        }
+
+        .property-title {
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        .property-location {
+            font-size: 12px;
+            color: #6b7280;
+        }
+
+        .property-price {
+            font-size: 16px;
+            font-weight: 600;
+            color: #16a34a;
+        }
+
+        .property-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            font-size: 12px;
+            color: #4b5563;
+            margin: 6px 0 10px;
+        }
+
+        .meta-pill {
+            padding: 3px 8px;
+            border-radius: 999px;
+            background: #f3f4f6;
+        }
+
+        .property-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 8px;
+            border-top: 1px dashed #e5e7eb;
+            margin-top: auto;
+        }
+
+        .property-footer span {
+            font-size: 11px;
+            color: #6b7280;
+        }
+
+        .primary-link {
+            font-size: 12px;
+            color: #4f46e5;
+            font-weight: 500;
+            text-decoration: none;
+        }
+
+        .primary-link:hover {
+            text-decoration: underline;
+        }
+
+        .bottom-strip {
+            margin-top: 26px;
+            font-size: 12px;
+            color: #6b7280;
+            text-align: center;
+        }
+
+        @media (max-width: 768px) {
+            .page-wrapper {
+                padding-top: 70px;
+            }
+
+            .page-header h1 {
+                font-size: 24px;
+            }
+
+            .filter-bar {
+                align-items: flex-start;
+            }
+
+            .filter-inputs {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="page-wrapper">
+    <div class="page-header">
+        <div>
+            <span class="badge">Featured rentals</span>
+            <h1>Available homes on NearNest</h1>
+            <p>
+                Browse a curated list of rental homes, PGs and gated apartments near you with verified owners,
+                clear photos and honest pricing.
+            </p>
+        </div>
+    </div>
+
+    <div class="filter-bar">
+        <button class="chip primary"><span class="dot"></span>Available now</button>
+        <button class="chip">Budget under ₹15K</button>
+        <button class="chip">Family‑friendly</button>
+        <button class="chip">Near IT parks</button>
+
+        <div class="filter-inputs">
+            <select>
+                <option>Sort by: Recommended</option>
+                <option>Price: Low to High</option>
+                <option>Price: High to Low</option>
+                <option>Newest first</option>
+            </select>
+            <select>
+                <option>Type: Any</option>
+                <option>1 BHK</option>
+                <option>2 BHK</option>
+                <option>3 BHK+</option>
+            </select>
+            <select>
+                <option>Furnishing</option>
+                <option>Fully furnished</option>
+                <option>Semi‑furnished</option>
+                <option>Unfurnished</option>
+            </select>
+        </div>
+    </div>
+
+    <div class="results-info">
+        Showing 6 hand‑picked properties. Images are illustrative; availability may change.
+    </div>
+
+    <div class="cards-grid">
+        <!-- Property 1 -->
+        <article class="property-card">
+            <div class="property-image"
+                 style="background-image: url('https://images.unsplash.com/photo-1505691723518-36a5ac3be353?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80');">
+                <span class="property-badge">Near city center</span>
+                <span class="property-tag">2 BHK • Fully furnished</span>
+            </div>
+            <div class="property-body">
+                <div class="property-header">
+                    <div>
+                        <div class="property-title">Skyline Comfort Apartments</div>
+                        <div class="property-location">Downtown, Vijayawada</div>
+                    </div>
+                    <div class="property-price">₹22,000/mo</div>
+                </div>
+                <div class="property-meta">
+                    <span class="meta-pill">2 Beds</span>
+                    <span class="meta-pill">2 Baths</span>
+                    <span class="meta-pill">1 covered parking</span>
+                    <span class="meta-pill">Pet‑friendly</span>
+                </div>
+                <div class="property-footer">
+                    <span>Deposit: 2 months • Owner listed</span>
+                    <a href="/contact" class="primary-link">Request visit →</a>
+                </div>
+            </div>
+        </article>
+
+        <!-- Property 2 -->
+        <article class="property-card">
+            <div class="property-image"
+                 style="background-image: url('https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80');">
+                <span class="property-badge">Popular for students</span>
+                <span class="property-tag">Co‑living • Wi‑Fi included</span>
+            </div>
+            <div class="property-body">
+                <div class="property-header">
+                    <div>
+                        <div class="property-title">Urban Nest PG</div>
+                        <div class="property-location">Benz Circle, Vijayawada</div>
+                    </div>
+                    <div class="property-price">₹8,500/mo</div>
+                </div>
+                <div class="property-meta">
+                    <span class="meta-pill">Shared rooms</span>
+                    <span class="meta-pill">All meals</span>
+                    <span class="meta-pill">Housekeeping</span>
+                    <span class="meta-pill">Wi‑Fi + Laundry</span>
+                </div>
+                <div class="property-footer">
+                    <span>No brokerage • Near colleges</span>
+                    <a href="/contact" class="primary-link">Check availability →</a>
+                </div>
+            </div>
+        </article>
+
+        <!-- Property 3 -->
+        <article class="property-card">
+            <div class="property-image"
+                 style="background-image: url('https://images.unsplash.com/photo-1512914890250-353c97c9e7e2?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80');">
+                <span class="property-badge">Family choice</span>
+                <span class="property-tag">3 BHK • Semi‑furnished</span>
+            </div>
+            <div class="property-body">
+                <div class="property-header">
+                    <div>
+                        <div class="property-title">Greenview Residency</div>
+                        <div class="property-location">Gated society, Rajahmundry</div>
+                    </div>
+                    <div class="property-price">₹18,000/mo</div>
+                </div>
+                <div class="property-meta">
+                    <span class="meta-pill">Play area</span>
+                    <span class="meta-pill">24x7 security</span>
+                    <span class="meta-pill">Lift + backup</span>
+                    <span class="meta-pill">Close to schools</span>
+                </div>
+                <div class="property-footer">
+                    <span>Deposit: 3 months • Owner listed</span>
+                    <a href="/contact" class="primary-link">Book a visit →</a>
+                </div>
+            </div>
+        </article>
+
+        <!-- Property 4 -->
+        <article class="property-card">
+            <div class="property-image"
+                 style="background-image: url('https://images.unsplash.com/photo-1505691723518-36a5ac3be353?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80');">
+                <span class="property-badge">Close to IT hub</span>
+                <span class="property-tag">1 BHK • Fully furnished</span>
+            </div>
+            <div class="property-body">
+                <div class="property-header">
+                    <div>
+                        <div class="property-title">Compact Studio Suites</div>
+                        <div class="property-location">IT Corridor, Hyderabad</div>
+                    </div>
+                    <div class="property-price">₹16,500/mo</div>
+                </div>
+                <div class="property-meta">
+                    <span class="meta-pill">Ideal for singles</span>
+                    <span class="meta-pill">High‑speed Wi‑Fi</span>
+                    <span class="meta-pill">Gym access</span>
+                </div>
+                <div class="property-footer">
+                    <span>0.5 km from metro</span>
+                    <a href="/contact" class="primary-link">Shortlist this →</a>
+                </div>
+            </div>
+        </article>
+
+        <!-- Property 5 -->
+        <article class="property-card">
+            <div class="property-image"
+                 style="background-image: url('https://images.unsplash.com/photo-1505691938895-1758d7feb511?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80');">
+                <span class="property-badge">Premium</span>
+                <span class="property-tag">3 BHK • Luxury tower</span>
+            </div>
+            <div class="property-body">
+                <div class="property-header">
+                    <div>
+                        <div class="property-title">Riverside Heights</div>
+                        <div class="property-location">Riverfront, Rajahmundry</div>
+                    </div>
+                    <div class="property-price">₹32,000/mo</div>
+                </div>
+                <div class="property-meta">
+                    <span class="meta-pill">River view balcony</span>
+                    <span class="meta-pill">Clubhouse & pool</span>
+                    <span class="meta-pill">2 car parks</span>
+                </div>
+                <div class="property-footer">
+                    <span>Deposit: 4 months • Managed by NearNest</span>
+                    <a href="/contact" class="primary-link">Schedule tour →</a>
+                </div>
+            </div>
+        </article>
+
+        <!-- Property 6 -->
+        <article class="property-card">
+            <div class="property-image"
+                 style="background-image: url('https://images.unsplash.com/photo-1502672023488-70e25813eb80?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80');">
+                <span class="property-badge">Independent house</span>
+                <span class="property-tag">2 BHK • Fully independent</span>
+            </div>
+            <div class="property-body">
+                <div class="property-header">
+                    <div>
+                        <div class="property-title">Nest Lane Villa</div>
+                        <div class="property-location">Residential layout, Vijayawada</div>
+                    </div>
+                    <div class="property-price">₹20,500/mo</div>
+                </div>
+                <div class="property-meta">
+                    <span class="meta-pill">Private terrace</span>
+                    <span class="meta-pill">Covered parking</span>
+                    <span class="meta-pill">Calm neighborhood</span>
+                </div>
+                <div class="property-footer">
+                    <span>Pets allowed • Owner listed</span>
+                    <a href="/contact" class="primary-link">Enquire now →</a>
+                </div>
+            </div>
+        </article>
+    </div>
+
+    <div class="bottom-strip">
+        Looking for something specific (budget, locality, sharing type)? Reach out from the Contact page and we
+        will add custom matches to your shortlist.
+    </div>
+</div>
+
+</body>
+</html>
